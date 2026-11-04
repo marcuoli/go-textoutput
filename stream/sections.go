@@ -1,5 +1,4 @@
-// Package textoutput provides layout-aware writers for human-readable output.
-package textoutput
+package stream
 
 import (
 	"io"

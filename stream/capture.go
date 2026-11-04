@@ -1,4 +1,4 @@
-package textoutput
+package stream
 
 import "io"
 

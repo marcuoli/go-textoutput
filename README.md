@@ -3,16 +3,16 @@
 Unicode-aware plain-text tables, wrapping, section spacing, safe display labels and incremental layout planning for Go tools.
 
 ```sh
-go get github.com/marcuoli/go-textoutput@v0.1.0
+go get github.com/marcuoli/go-textoutput@v0.1.1
 ```
 
-Requires Go 1.27.3. Package name: `textoutput`. Licensed under [UPL 1.0](LICENSE).
+Requires Go 1.27.3. Functional packages: `table`, `display` and `stream`. Licensed under [UPL 1.0](LICENSE).
 
 ## Render a table
 
 ```go
-err := textoutput.WriteSpaceTable(os.Stdout,
-    []textoutput.TableColumn{{Header: "File", Width: 12}, {Header: "State"}},
+err := table.WriteSpaceTable(os.Stdout,
+    []table.TableColumn{{Header: "File", Width: 12}, {Header: "State"}},
     [][]string{{"report.txt", "ready"}, {"notes.txt", "pending"}}, true)
 ```
 
@@ -32,4 +32,10 @@ Frame, FrameWriter, Snapshot and Delivery describe output/capture interchange. T
 
 Table cells are not automatically sanitized for terminal-control sequences. Writer errors propagate and may leave partial output. Sections serializes calls through its own instance; separate wrappers sharing a writer still need external coordination. Immutability of a plan does not make its destination writer concurrency-safe.
 
-See the generic [consumer example](example_test.go), [contribution/comment conventions](CONTRIBUTING.md) and [architecture](docs/architecture.md).
+See the generic [consumer example](examples/table/main.go), [contribution/comment conventions](CONTRIBUTING.md) and [architecture](docs/architecture.md).
+
+## Directory layout
+
+Implementation and focused tests live in table, display, stream responsibility directories. Runnable consumers live in examples/<purpose>. Existing root imports remain available as thin compatibility aliases for the published v0.1.0 API. New code imports the functional packages.
+
+Functional imports: github.com/marcuoli/go-textoutput/table, /display and /stream. Run go run ./examples/table.

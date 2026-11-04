@@ -1,4 +1,4 @@
-package textoutput
+package table
 
 import (
 	"bytes"

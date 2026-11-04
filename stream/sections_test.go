@@ -1,8 +1,9 @@
-package textoutput
+package stream
 
 import (
 	"bytes"
 	"errors"
+	"github.com/marcuoli/go-textoutput/internal/testio"
 	"io"
 	"testing"
 )
@@ -44,12 +45,8 @@ func TestEndSectionPropagatesWriterFailure(t *testing.T) {
 	t.Parallel()
 
 	want := errors.New("write failed")
-	sections := NewSections(failingWriter{err: want})
+	sections := NewSections(testio.ErrorWriter{Err: want})
 	if err := sections.EndSection(); !errors.Is(err, want) {
 		t.Fatalf("EndSection() error = %v, want %v", err, want)
 	}
 }
-
-type failingWriter struct{ err error }
-
-func (writer failingWriter) Write([]byte) (int, error) { return 0, writer.err }

@@ -1,8 +1,9 @@
-package textoutput
+package table
 
 import (
 	"bytes"
 	"errors"
+	"github.com/marcuoli/go-textoutput/internal/testio"
 	"strings"
 	"testing"
 )
@@ -164,7 +165,7 @@ func TestWritePipeTablePropagatesWriterFailure(t *testing.T) {
 	t.Parallel()
 
 	want := errors.New("write failed")
-	if err := WritePipeTable(failingWriter{err: want}, []string{"A"}, nil); !errors.Is(err, want) {
+	if err := WritePipeTable(testio.ErrorWriter{Err: want}, []string{"A"}, nil); !errors.Is(err, want) {
 		t.Fatalf("WritePipeTable() error = %v, want %v", err, want)
 	}
 }

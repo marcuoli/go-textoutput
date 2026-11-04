@@ -1,4 +1,4 @@
-package textoutput
+package display
 
 import (
 	"os"
