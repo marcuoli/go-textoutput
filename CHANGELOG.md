@@ -4,7 +4,7 @@
 
 ## 0.1.2
 
-- Build and validate with Go 1.27.5 and govulncheck v1.10.0.
+- Build and validate with Go 1.27.5 and govulncheck v1.11.0.
 - Update go-runewidth to v0.0.32 and its Unicode segmentation dependency to v2.7.0.
 
 - Document previewing, applying, and verifying public mirror updates through the local HTTPS helper.
