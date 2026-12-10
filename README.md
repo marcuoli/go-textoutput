@@ -3,10 +3,12 @@
 Unicode-aware plain-text tables, wrapping, section spacing, safe display labels and incremental layout planning for Go tools.
 
 ```sh
-go get github.com/marcuoli/go-textoutput@v0.1.1
+go get github.com/marcuoli/go-textoutput@v0.1.2
 ```
 
-Requires Go 1.27.3. Functional packages: `table`, `display` and `stream`. Licensed under [UPL 1.0](LICENSE).
+The published module and release builds require Go 1.27.5. Unchanged source passed Windows tests, vet, and build with Go 1.23.0 and an isolated manifest. The selected go-runewidth v0.0.32 requires Go 1.23. The Go 1.22.12 compatibility probe failed.
+
+Functional packages: `table`, `display` and `stream`. Licensed under [UPL 1.0](LICENSE).
 
 ## Render a table
 
