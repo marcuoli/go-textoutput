@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.1.3
+
+- Update go-runewidth to v0.0.33.
+
 ## 0.1.2
 
 - Build and validate with Go 1.27.5 and govulncheck v1.11.0.
