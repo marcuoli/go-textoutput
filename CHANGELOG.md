@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Update the v0.1.3 installation example and clarify the Go version required by the published module.
+
 ## 0.1.3
 
 - Update go-runewidth to v0.0.33.
